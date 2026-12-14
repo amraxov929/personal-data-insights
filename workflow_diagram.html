@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
+<title>Daily News Summary AI Agent - Workflow</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -186,7 +187,22 @@
       <div class="icon icon-trigger">⚡</div>
       <div class="card-text">
         <span class="step-num">1. Manual Trigger</span>
-        <span class="step-title">Workflow Başlat</span>
+        <span class="step-title">Start Workflow</span>
+      </div>
+    </div>
+    <div class="card-actions"><span>⧉</span><span>✎</span></div>
+  </div>
+
+  <div class="arrow"></div>
+
+  <!-- 2. Settings -->
+  <div class="card">
+    <div class="card-left">
+      <div class="icon icon-output">⚙️</div>
+      <div class="card-text">
+        <span class="step-num">2. Set Node</span>
+        <span class="step-title">Settings</span>
+        <span class="step-sub">recipientEmail</span>
       </div>
     </div>
     <div class="card-actions"><span>⧉</span><span>✎</span></div>
@@ -205,8 +221,8 @@
       <div class="branch-card">
         <div class="icon icon-rss" style="width:32px;height:32px;font-size:16px;">📡</div>
         <div class="branch-card-text card-text">
-          <span class="step-num">2a. RSS</span>
-          <span class="step-title">Tech Haberleri</span>
+          <span class="step-num">3a. RSS Tool</span>
+          <span class="step-title">Tech News</span>
           <span class="step-sub">The Verge</span>
         </div>
       </div>
@@ -215,8 +231,8 @@
       <div class="branch-card">
         <div class="icon icon-rss" style="width:32px;height:32px;font-size:16px;">📡</div>
         <div class="branch-card-text card-text">
-          <span class="step-num">2b. RSS</span>
-          <span class="step-title">Dünya Haberleri</span>
+          <span class="step-num">3b. RSS Tool</span>
+          <span class="step-title">World News</span>
           <span class="step-sub">BBC World</span>
         </div>
       </div>
@@ -233,7 +249,7 @@
     <div class="card-left">
       <div class="icon icon-openai">🤖</div>
       <div class="card-text">
-        <span class="step-num">3. OpenAI</span>
+        <span class="step-num">4. OpenAI</span>
         <span class="step-title">GPT-4.1-mini Model</span>
       </div>
     </div>
@@ -247,8 +263,8 @@
     <div class="card-left">
       <div class="icon icon-agent">🧠</div>
       <div class="card-text">
-        <span class="step-num">4. AI Agent</span>
-        <span class="step-title">Haber Özeti Üret</span>
+        <span class="step-num">5. AI Agent</span>
+        <span class="step-title">Generate News Summary</span>
         <span class="step-sub">LangChain Agent</span>
       </div>
     </div>
@@ -262,8 +278,8 @@
     <div class="card-left">
       <div class="icon icon-output">📄</div>
       <div class="card-text">
-        <span class="step-num">5. Set Node</span>
-        <span class="step-title">Özet Çıktısı</span>
+        <span class="step-num">6. Set Node</span>
+        <span class="step-title">Summary Output</span>
         <span class="step-sub">News Summary</span>
       </div>
     </div>
@@ -277,9 +293,9 @@
     <div class="card-left">
       <div class="icon icon-gmail">✉️</div>
       <div class="card-text">
-        <span class="step-num">6. Gmail</span>
-        <span class="step-title">E-posta ile Gönder</span>
-        <span class="step-sub">Daily Summary</span>
+        <span class="step-num">7. Gmail (optional)</span>
+        <span class="step-title">Send by E-mail</span>
+        <span class="step-sub">Disabled until Gmail is connected</span>
       </div>
     </div>
     <div class="card-actions"><span>⧉</span><span>✎</span></div>

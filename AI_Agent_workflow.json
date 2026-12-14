@@ -1,5 +1,5 @@
 {
-  "name": "AI Agent workflow",
+  "name": "Daily News Summary AI Agent",
   "nodes": [
     {
       "parameters": {
@@ -69,22 +69,7 @@
     },
     {
       "parameters": {
-        "content": "✅ This demo workflow is ready to use\n✨ We gave you free OpenAI credits to play with",
-        "height": 256,
-        "width": 400,
-        "color": 4
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -672,
-        112
-      ],
-      "id": "0b71e8e9-e824-46a0-b1da-df4827ef6954",
-      "name": "Sticky Note2"
-    },
-    {
-      "parameters": {
+        "sendTo": "={{ $('Settings').item.json.recipientEmail }}",
         "subject": "Your news daily summary",
         "emailType": "text",
         "message": "={{ $json.output }}",
@@ -99,12 +84,13 @@
       "id": "a7f201ba-9d35-4d4e-a425-77bda8a4d2cf",
       "name": "Send summary with Gmail",
       "notesInFlow": true,
-      "notes": "Double-click to open"
+      "notes": "Double-click to open",
+      "disabled": true
     },
     {
       "parameters": {
-        "content": "### ✨ Bonus step \nSend the news summary via email. Open the node and connect your Gmail account [(= new credential)](https://www.youtube.com/shorts/2K6ltfI4YRg)",
-        "height": 96,
+        "content": "### Optional: e-mail the summary\n1. Open **Send summary with Gmail** and connect your Gmail account.\n2. Set `recipientEmail` in the **Settings** node.\n3. Enable the Gmail node (it is disabled by default).",
+        "height": 160,
         "width": 384,
         "color": 7
       },
@@ -148,11 +134,34 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        -432,
+        -608,
         192
       ],
       "id": "909e2605-386c-46bc-acff-97f132431d92",
       "name": "Workflow trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fe4f65ba-e09b-45c8-9131-3fe6a8683509",
+              "name": "recipientEmail",
+              "value": "you@example.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -384,
+        192
+      ],
+      "id": "429bcc3f-455a-487c-ae7f-c79b91593639",
+      "name": "Settings"
     }
   ],
   "connections": {
@@ -202,10 +211,27 @@
     },
     "Output (News summary)": {
       "main": [
-        []
+        [
+          {
+            "node": "Send summary with Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     },
     "Workflow trigger": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
       "main": [
         [
           {

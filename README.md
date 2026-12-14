@@ -1,75 +1,67 @@
-[README.md](https://github.com/user-attachments/files/28422620/README.md)
-Kişisel Veri İçgörü Üretimi
+# Daily News Summary AI Agent (n8n)
 
-n8n üzerinde çalışan, yapay zeka destekli otomatik haber özeti ve kişisel içgörü üretim iş akışı.
+An [n8n](https://n8n.io) automation workflow in which an AI agent reads world and technology news from two RSS feeds, summarizes the last 24 hours with OpenAI GPT-4.1-mini, and can optionally e-mail the summary through Gmail.
 
-Proje Hakkında
+Built as a course project on generating personal insights from data. The workflow is based on n8n's *ready-to-run AI workflow* template and extended with a settings node and a working e-mail step.
 
-Bu proje, dünya ve teknoloji haberlerini iki farklı RSS kaynağından çekerek OpenAI GPT-4.1-mini modeliyle özetleyen ve isteğe bağlı olarak Gmail üzerinden e-posta gönderen bir n8n otomasyon iş akışıdır.
+## Workflow
 
-<pre>
-İş Akışı Mimarisi
+```
+Manual Trigger
+      │
+      ▼
+   Settings  (recipientEmail)
+      │
+      ▼
+AI Summary Agent  ◄── OpenAI GPT-4.1-mini (language model)
+      │           ◄── Tool: Tech News  (The Verge RSS)
+      │           ◄── Tool: World News (BBC World RSS)
+      ▼
+Output (News summary)
+      │
+      ▼
+Send summary with Gmail  (optional, disabled by default)
+```
 
+A visual version is in [workflow_diagram.html](workflow_diagram.html).
 
-Manuel Tetikleyici
-       |
-       v
-AI Özet Ajanı  <── OpenAI GPT-4.1-mini (Dil Modeli)
-       ^               ^
-       |               |
-  Tech Haberleri   Dünya Haberleri
-  (The Verge RSS)  (BBC World RSS)
-       |
-       v
- Haber Özeti Çıktısı
-       |
-       v
- Gmail ile Gönder (İsteğe Bağlı)
+## What the agent does
 
-</pre>
-Özellikler
+The agent decides when to call the two RSS tools, then writes a summary that:
+- uses the headings **World News** and **Tech News**
+- covers the last 24 hours
+- has at most 10 short bullet points, focusing on major events from credible sources
+- leaves out commentary and news that is sad or distressing
 
-- Otomatik haber toplama — The Verge (teknoloji) ve BBC World (dünya) RSS beslemelerinden
-- AI destekli özetleme — GPT-4.1-mini ile son 24 saatin önemli gelişmeleri
-- Akıllı filtreleme — Üzücü veya rahatsız edici haberler otomatik olarak elenır
-- E-posta gönderimi — Gmail entegrasyonu ile özet doğrudan gelen kutunuza
-- Esnek çıktı — Haber özeti ayrı bir Set node'unda da saklanabilir
+## Setup
 
-Kurulum
+Requirements:
+- n8n (self-hosted or n8n Cloud)
+- an OpenAI API key
+- a Gmail account (only for the optional e-mail step)
 
-Gereksinimler
+Steps:
+1. In n8n, go to **Workflows → Import from File** and select [`AI_Agent_workflow.json`](AI_Agent_workflow.json).
+2. Open the **OpenAI Model** node and connect your OpenAI credentials.
+3. Click **Test workflow**. The summary appears in the **Output (News summary)** node.
 
-- [n8n](https://n8n.io/) (self-hosted veya cloud)
-- OpenAI API anahtarı
-- Gmail hesabı (opsiyonel, e-posta adımı için)
+### Optional: send the summary by e-mail
 
-Adımlar
+1. Open **Send summary with Gmail** and connect your Gmail account.
+2. In the **Settings** node, set `recipientEmail` to the address that should receive the summary.
+3. Enable the Gmail node (right-click → *Activate*). It is disabled by default so the workflow runs without Gmail credentials.
 
-1. Bu repoyu klonlayın:
-   ```bash
-   git clone https://github.com/KULLANICI_ADINIZ/kisisel-veri-icgoru-uretimi.git
-   ```
+To get the summary every morning, replace the manual trigger with a **Schedule Trigger** (for example, daily at 08:00).
 
-2. `AI_Agent_workflow.json` dosyasını n8n'e aktarın:
-   - n8n arayüzünde Workflows > Import from file seçin
-   - JSON dosyasını yükleyin
+## Repository contents
 
-3. OpenAI Model node'unu açın ve kendi OpenAI API credentials'ınızı bağlayın.
+| File | Description |
+|---|---|
+| `AI_Agent_workflow.json` | The n8n workflow (no credentials included) |
+| `workflow_diagram.html` | Visual workflow diagram |
+| `docs/Insight_researchpaper_EN.docx` | Project paper (English) |
+| `docs/Insight_researchpaper_TR.docx` | Project paper (Turkish) |
 
-4. (Opsiyonel) Send summary with Gmail node'unu açın ve Gmail hesabınızı bağlayın.
-
-5. İş akışını Manuel Tetikleyici ile çalıştırın.
-
-Kullanım
-
-- İş akışını manuel olarak tetiklemek için n8n arayüzünde Test workflow butonuna tıklayın.
-- Otomatik çalıştırmak için Manual Trigger yerine bir Schedule Trigger node'u ekleyebilirsiniz (örneğin her sabah 08:00).
-
-Notlar
-
-- Kimlik bilgileri (API anahtarları) bu repoya dahil edilmemiştir. Her kullanıcı kendi credentials'larını n8n üzerinden bağlamalıdır.
-- İş akışı n8n `v1` execution order ile çalışmaktadır.
-
-Lisans
+## License
 
 MIT
